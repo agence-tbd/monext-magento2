@@ -5,7 +5,7 @@ variables:
   MAGENTO_VERSION: "2.4.6"
   MAGENTO_DIR: "/builds/$CI_PROJECT_PATH/magento"
   MODULE_DIR: "/builds/$CI_PROJECT_PATH"
-  DB_HOST: "127.0.0.1"
+  DB_HOST: "db"
   DB_NAME: "magento"
   DB_USER: "root"
   DB_PASS: ""
