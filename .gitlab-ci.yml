@@ -20,6 +20,7 @@ before_script:
   - cd $PAYLINE_DIR
   - ls -lisa
   - composer install --no-interaction --prefer-dist
+  - cd $MAGENTO_DIR
   - bin/magento module:enable Monext_Payline/
 
 stages:
