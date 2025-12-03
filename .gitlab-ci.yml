@@ -36,12 +36,12 @@ before_script:
   
   - git clone https://github.com/magento/magento2 $MAGENTO_DIR --branch $MAGENTO_VERSION
   - cd $MAGENTO_DIR
-  - php7.2 composer install --no-interaction --prefer-dist
+  - composer install --no-interaction --prefer-dist
   # # Inject module into app/code
   - mkdir -p app/code/Monext/Payline
   - cp -R $MODULE_DIR/* app/code/Monext/Payline/
   # Enable the module (no need to install Magento fully)
-  - php7.2 bin/magento module:enable Monext_Payline/
+  - bin/magento module:enable Monext_Payline/
   # # Install Magento dependencies
   # - composer install --no-interaction --no-progress
 
@@ -52,7 +52,7 @@ unit_tests:
   stage: test
   script:
     - cd $MAGENTO_DIR
-    - php7.2 vendor/bin/phpunit -c dev/tests/unit/phpunit.xml.dist app/code/Monext/Payline/Test/Unit
+    - vendor/bin/phpunit -c dev/tests/unit/phpunit.xml.dist app/code/Monext/Payline/Test/Unit
   artifacts:
     when: always
     paths:
