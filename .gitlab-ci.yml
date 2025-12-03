@@ -38,8 +38,8 @@ before_script:
   - cd $MAGENTO_DIR
   - composer install --no-interaction --prefer-dist
   # # Inject module into app/code
-  - mkdir -p app/code/Monext/Payline
-  - cp -R $MODULE_DIR/* app/code/Monext/Payline/
+  # - mkdir -p app/code/Monext/Payline
+  # - cp -R $MODULE_DIR/* app/code/Monext/Payline/
   # Enable the module (no need to install Magento fully)
   - bin/magento module:enable Monext_Payline/
   # # Install Magento dependencies
