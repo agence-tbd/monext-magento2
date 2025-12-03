@@ -41,7 +41,7 @@ before_script:
   - ls -lisa
   - composer install --no-interaction --prefer-dist
   # # Inject module into app/code
-  - mkdir -p app/code/Monext/Payline
+  # - mkdir -p app/code/Monext/Payline
   - cp -R $MODULE_DIR/* $PAYLINE_DIR
   - cd $PAYLINE_DIR
   - ls -lisa
