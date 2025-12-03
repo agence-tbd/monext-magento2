@@ -41,7 +41,7 @@ before_script:
   - mkdir -p app/code/Monext/Payline
   - cp -R $MODULE_DIR/* app/code/Monext/Payline/
   # Enable the module (no need to install Magento fully)
-  - php bin/magento module:enable Monext_Payline/
+  - php7.2 bin/magento module:enable Monext_Payline/
   # # Install Magento dependencies
   - composer install --no-interaction --no-progress
 
@@ -52,7 +52,7 @@ unit_tests:
   stage: test
   script:
     - cd $MAGENTO_DIR
-    - vendor/bin/phpunit -c dev/tests/unit/phpunit.xml.dist app/code/Monext/Payline/Test/Unit
+    - php7.2 vendor/bin/phpunit -c dev/tests/unit/phpunit.xml.dist app/code/Monext/Payline/Test/Unit
   artifacts:
     when: always
     paths:
