@@ -1,4 +1,4 @@
-image: tbdgroup/magento-php-versions:7.2-fpm
+image: tbdgroup/magento-php-versions:8.1-fpm
 
 variables:
   COMPOSER_ALLOW_SUPERUSER: "1"
