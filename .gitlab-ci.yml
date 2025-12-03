@@ -5,6 +5,7 @@ variables:
   MAGENTO_VERSION: "2.4.6"
   MAGENTO_DIR: "/builds/$CI_PROJECT_PATH/magento"
   MODULE_DIR: "/builds/$CI_PROJECT_PATH"
+  PAYLINE_DIR: "/builds/$CI_PROJECT_PATH/magento/app/code/Monext/Payline"
 
 before_script:
   # Install basic tools
@@ -34,16 +35,18 @@ before_script:
   # Enable the module (no need to install Magento fully)
   # - php bin/magento module:enable Monext_Payline/
   
+  - ls -lisa
   - git clone https://github.com/magento/magento2 $MAGENTO_DIR --branch $MAGENTO_VERSION
   - cd $MAGENTO_DIR
+  - ls -lisa
   - composer install --no-interaction --prefer-dist
   # # Inject module into app/code
-  # - mkdir -p app/code/Monext/Payline
-  # - cp -R $MODULE_DIR/* app/code/Monext/Payline/
-  # Enable the module (no need to install Magento fully)
+  - mkdir -p app/code/Monext/Payline
+  - cp -R $MODULE_DIR/* $PAYLINE_DIR
+  - cd $PAYLINE_DIR
+  - ls -lisa
+  - composer install --no-interaction --prefer-dist
   - bin/magento module:enable Monext_Payline/
-  # # Install Magento dependencies
-  # - composer install --no-interaction --no-progress
 
 stages:
   - test
