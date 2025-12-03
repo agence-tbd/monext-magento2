@@ -36,14 +36,14 @@ before_script:
   
   - git clone https://github.com/magento/magento2 $MAGENTO_DIR --branch $MAGENTO_VERSION
   - cd $MAGENTO_DIR
-  - composer install --no-interaction --prefer-dist
+  - php7.2 composer install --no-interaction --prefer-dist
   # # Inject module into app/code
   - mkdir -p app/code/Monext/Payline
   - cp -R $MODULE_DIR/* app/code/Monext/Payline/
   # Enable the module (no need to install Magento fully)
   - php7.2 bin/magento module:enable Monext_Payline/
   # # Install Magento dependencies
-  - composer install --no-interaction --no-progress
+  # - composer install --no-interaction --no-progress
 
 stages:
   - test
