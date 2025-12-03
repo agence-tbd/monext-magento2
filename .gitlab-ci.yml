@@ -3,46 +3,19 @@ image: tbdgroup/magento-php-versions:8.1-fpm
 variables:
   COMPOSER_ALLOW_SUPERUSER: "1"
   MAGENTO_VERSION: "2.4.6"
-  MAGENTO_DIR: "/builds/$CI_PROJECT_PATH/magento"
+  MAGENTO_DIR: "/builds/magento"
   MODULE_DIR: "/builds/$CI_PROJECT_PATH"
-  PAYLINE_DIR: "/builds/$CI_PROJECT_PATH/magento/app/code/Monext/Payline"
+  PAYLINE_DIR: "/builds/magento/app/code/Monext/Payline"
 
-before_script:
-  # Install basic tools
-  # - apt-get update && apt-get install -y git unzip libzip-dev
-  # - docker-php-ext-install pdo pdo_mysql zip
-  # - apt-get update -yqq
-  # - apt-get install -y --no-install-recommends git unzip libicu-dev libonig-dev libzip-dev zlib1g-dev libxml2-dev curl libxslt1-dev libfreetype6-dev libjpeg62-turbo-dev libpng-dev
-  # - docker-php-ext-configure gd --with-freetype --with-jpeg
-  # - docker-php-ext-install pdo_mysql bcmath gd intl soap xsl zip sockets
-
-  # # Install Composer
-  # - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
-  # # Create Magento directory
-  # - mkdir -p $MAGENTO_DIR
-  # - cd $MAGENTO_DIR
-  # Create Magento project
-  # - composer create-project --no-progress --no-install magento/project-community-edition=$MAGENTO_VERSION .
-  # # Install Magento dependencies
-  # - composer install --no-interaction --no-progress
-  # # Configure env.php
-  # - cp app/etc/env.php.sample app/etc/env.php
-  # - sed -i "s/'host' => 'localhost'/'host' => 'db'/" app/etc/env.php
-  # - sed -i "s/'dbname' => 'magento'/'dbname' => '$DB_NAME'/" app/etc/env.php
-  # # Inject module into app/code
-  # - mkdir -p app/code/Monext/Payline
-  # - cp -R $MODULE_DIR/* app/code/Monext/Payline/
-  # Enable the module (no need to install Magento fully)
-  # - php bin/magento module:enable Monext_Payline/
-  
+before_script:  
   - ls -lisa
   - git clone https://github.com/magento/magento2 $MAGENTO_DIR --branch $MAGENTO_VERSION
   - cd $MAGENTO_DIR
   - ls -lisa
   - composer install --no-interaction --prefer-dist
   # # Inject module into app/code
-  # - mkdir -p app/code/Monext/Payline
-  - cp -R $MODULE_DIR/* $PAYLINE_DIR
+  - mkdir -p app/code/Monext/Payline
+  - cp -R $MODULE_DIR/* $PAYLINE_DIR/*
   - cd $PAYLINE_DIR
   - ls -lisa
   - composer install --no-interaction --prefer-dist
