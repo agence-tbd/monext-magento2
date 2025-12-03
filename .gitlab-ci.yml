@@ -1,31 +1,22 @@
-image: php:8.1-cli
+image: tbdgroup/magento-php-versions:multiversion
 
 variables:
   COMPOSER_ALLOW_SUPERUSER: "1"
   MAGENTO_VERSION: "2.4.6"
   MAGENTO_DIR: "/builds/$CI_PROJECT_PATH/magento"
   MODULE_DIR: "/builds/$CI_PROJECT_PATH"
-#   DB_HOST: "db"
-#   DB_NAME: "magento"
-#   DB_USER: "root"
-#   DB_PASS: ""
-
-# services:
-#   - name: mysql:8.0
-#     alias: db
-#     command: ["--default-authentication-plugin=mysql_native_password"]
 
 before_script:
   # Install basic tools
   # - apt-get update && apt-get install -y git unzip libzip-dev
   # - docker-php-ext-install pdo pdo_mysql zip
-  - apt-get update -yqq
-  - apt-get install -y --no-install-recommends git unzip libicu-dev libonig-dev libzip-dev zlib1g-dev libxml2-dev curl libxslt1-dev libfreetype6-dev libjpeg62-turbo-dev libpng-dev
-  - docker-php-ext-configure gd --with-freetype --with-jpeg
-  - docker-php-ext-install pdo_mysql bcmath gd intl soap xsl zip sockets
+  # - apt-get update -yqq
+  # - apt-get install -y --no-install-recommends git unzip libicu-dev libonig-dev libzip-dev zlib1g-dev libxml2-dev curl libxslt1-dev libfreetype6-dev libjpeg62-turbo-dev libpng-dev
+  # - docker-php-ext-configure gd --with-freetype --with-jpeg
+  # - docker-php-ext-install pdo_mysql bcmath gd intl soap xsl zip sockets
 
-  # Install Composer
-  - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+  # # Install Composer
+  # - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
   # # Create Magento directory
   # - mkdir -p $MAGENTO_DIR
   # - cd $MAGENTO_DIR
