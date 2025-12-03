@@ -7,7 +7,8 @@ variables:
   MODULE_DIR: "/builds/$CI_PROJECT_PATH"
   PAYLINE_DIR: "/builds/magento/app/code/Monext/Payline"
 
-before_script:  
+before_script:
+  - rm -rf $MAGENTO_DIR
   - ls -lisa
   - git clone https://github.com/magento/magento2 $MAGENTO_DIR --branch $MAGENTO_VERSION
   - cd $MAGENTO_DIR
