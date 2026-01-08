@@ -27,21 +27,23 @@ class CurrencyTest extends TestCase
     /**
      * @return array
      */
-    public function dataProviderForTestGetNumericCurrencyCode()
+    public function currencyCodeProvider()
     {
         return [
-            'Testcase 1' => [
-                'prerequisites' => ['param' => 1],
-                'expectedResult' => ['param' => 1]
-            ]
+            'EUR' => ['EUR', '978'],
+            'USD' => ['USD', '840'],
+            'GBP' => ['GBP', '826'],
+            'JPY' => ['JPY', '392'],
+            'Invalid' => ['XYZ', '0000']
         ];
     }
 
     /**
-     * @dataProvider dataProviderForTestGetNumericCurrencyCode
+     * @dataProvider currencyCodeProvider
      */
-    public function testGetNumericCurrencyCode(array $prerequisites, array $expectedResult)
+    public function testGetNumericCurrencyCode($alphaCode, $expectedNumeric)
     {
-        $this->assertEquals($expectedResult['param'], $prerequisites['param']);
+        $result = $this->testObject->getNumericCurrencyCode($alphaCode);
+        $this->assertEquals($expectedNumeric, $result);
     }
 }

@@ -7,9 +7,6 @@ phpunit:
   # run the job in parallel for each PHP version
   parallel:
     matrix:
-      #      - PHP_VERSION: "7.2" #no fonctionnel pour l'instant
-      - PHP_VERSION: "7.4"
-      - PHP_VERSION: "8.0"
       - PHP_VERSION: "8.1"
       - PHP_VERSION: "8.2"
       - PHP_VERSION: "8.3"
@@ -38,7 +35,7 @@ phpunit:
 
   script:
     # run your unit tests; the job (and pipeline) will fail if phpunit exits non-zero
-    - ./vendor/bin/phpunit --prepend prepend.php --colors=always
+    - php -d auto_prepend_file=prepend.php ./vendor/bin/phpunit --bootstrap Test/bootstrap.php --colors=always
 
   rules:
     # Run pipeline when a Merge Request is created/updated (GitLab MR ~ GitHub PR)
