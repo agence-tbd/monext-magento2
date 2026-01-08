@@ -38,7 +38,7 @@ phpunit:
 
   script:
     # run your unit tests; the job (and pipeline) will fail if phpunit exits non-zero
-    - ./vendor/bin/phpunit --colors=always
+    - ./vendor/bin/phpunit --prepend prepend.php --colors=always
 
   rules:
     # Run pipeline when a Merge Request is created/updated (GitLab MR ~ GitHub PR)
