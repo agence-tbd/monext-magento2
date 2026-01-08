@@ -1,16 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<phpunit bootstrap="vendor/autoload.php"
-         colors="true"
-         verbose="true"
-         strict="true">
+<phpunit bootstrap="Test/bootstrap.php" colors="true" stopOnFailure="false">
     <testsuites>
-        <testsuite name="MyModule Unit Tests">
-            <directory suffix="Test.php">Test/Unit</directory>
+        <testsuite name="Unit Tests">
+            <directory>Test/Unit</directory>
         </testsuite>
     </testsuites>
-
-    <php>
-        <!-- Si tu as besoin d’initialiser des variables d’environnement ou config -->
-        <ini name="memory_limit" value="-1"/>
-    </php>
 </phpunit>
+
